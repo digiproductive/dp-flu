@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "flu_cli"
+version = "0.1.0"
+description = "Your simple commandline tool for managing multiple Flutter SDKs"
+keywords = ["flutter", "commandline"]
+
+authors = [{ name = "JJ Brooks", email = "jjbrooks@digiproductive.com" }]
+
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["requests", "httpx[http2]"]
+
+
+[project.scripts]
+flu = "flu.cli:main"
+
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+exclude = "tests/.*"
+
+[tool.mypy]
+strict = true
+disallow_untyped_defs = true
+files = "src"
+
+[tool.ruff]
+line-length = 88
+fix = true
+select = ["E", "F", "I"] # error, formatting, import sorting
